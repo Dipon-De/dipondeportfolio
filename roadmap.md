@@ -2,10 +2,7 @@
 
 ## Done
 - Classic Gold is the default theme for first-time visitors (verified: fresh browser loads gold; a saved choice still wins).
-- Publish the app so the shared link serves the current build (live URL was 404 = never published).
-
-## Open
-- None.
 
 ## Waiting on user
+- Publishing: the shared link still serves the older build until you click Publish (top right). I won't publish from here.
 - Real links for Verify / View Paper / project repos (still `#` placeholders).
