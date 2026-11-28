@@ -6,7 +6,14 @@ import Tilt from "react-parallax-tilt";
 import avatar from "@/assets/about-avatar.png";
 import { PageSection, Reveal } from "@/components/Reveal";
 import { SkillGrid } from "@/components/SkillGrid";
+import { useTheme } from "@/lib/theme";
 import { coursework, education, experience, profile } from "@/data/portfolio";
+
+const CAL_THEME = {
+  classic: { dark: ["#26231f", "#5c4d33", "#8f7548", "#c2a066", "#e6cd96"] },
+  purple: { dark: ["#231b2e", "#4b2a66", "#7a3fa3", "#a957d6", "#c770f0"] },
+  light: { light: ["#efe8f5", "#d6b8ec", "#b585dc", "#9152c8", "#6e2fa8"] },
+} as Record<"classic" | "purple" | "light", { dark?: string[]; light?: string[] }>;
 
 const GitHubCalendar = lazy(() => import("react-github-calendar").then((m) => ({ default: m.GitHubCalendar })));
 
@@ -30,6 +37,7 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
+  const theme = useTheme();
   return (
     <PageSection>
       <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
@@ -162,7 +170,10 @@ function AboutPage() {
         <div className="glass-card mt-6 overflow-x-auto p-6">
           <ClientOnly fallback={<div className="h-32 w-full animate-pulse rounded-xl bg-purple/10" />}>
             <Suspense fallback={<div className="h-32 w-full animate-pulse rounded-xl bg-purple/10" />}>
-              <GitHubCalendar username={profile.githubUser} colorScheme="dark" />
+              <GitHubCalendar
+                username={profile.githubUser} colorScheme={theme === "light" ? "light" : "dark"}
+                theme={CAL_THEME[theme] as never}
+              />
             </Suspense>
           </ClientOnly>
         </div>

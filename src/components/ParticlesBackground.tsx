@@ -1,15 +1,20 @@
 import type { Engine } from "@tsparticles/engine";
 import { Particles, ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
+import { useTheme } from "@/lib/theme";
+
+const PARTICLE_COLOR = { classic: "#d9b97a", purple: "#c770f0", light: "#8a3fc4" } as const;
 
 const init = async (engine: Engine) => {
   await loadSlim(engine);
 };
 
 export default function ParticlesBackground() {
+  const theme = useTheme();
   return (
     <ParticlesProvider init={init}>
       <Particles
+        key={theme}
         id="tsparticles"
         className="pointer-events-none fixed inset-0 -z-10"
         options={{
@@ -22,7 +27,7 @@ export default function ParticlesBackground() {
           },
           particles: {
             number: { value: 155, density: { enable: true } },
-            color: { value: "#c770f0" },
+            color: { value: PARTICLE_COLOR[theme] },
             links: { enable: false },
             opacity: {
               value: { min: 0.05, max: 0.35 },
